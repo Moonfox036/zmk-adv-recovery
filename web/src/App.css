@@ -1,0 +1,48 @@
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.card {
+  border: 1px solid #8886;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+.btn {
+  border-radius: 8px;
+  border: 1px solid #8888;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn-primary {
+  font-weight: 700;
+}
+.record-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.record-table th,
+.record-table td {
+  border-bottom: 1px solid #8884;
+  padding: 0.45rem 0.5rem;
+  text-align: left;
+}
+.record-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.error-message {
+  color: #c0392b;
+}
+.warning-message {
+  color: #b7791f;
+}
+.read-at,
+.note {
+  opacity: 0.75;
+  font-size: 0.9rem;
+}
+.button-group {
+  margin-top: 1rem;
+}
