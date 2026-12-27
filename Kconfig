@@ -1,0 +1,29 @@
+config ZMK_ADV_RECOVERY
+    bool "Restart host advertising when it has stopped (central only)"
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    select SETTINGS
+    help
+      Periodically checks whether the active BLE profile has been
+      disconnected for a while and, if so, tries to start the same
+      connectable advertising ZMK itself uses. If advertising is already
+      running nothing happens. A successful restart is recorded in
+      settings (key central_adv_recovery/state) and announced with an LED
+      mark once the host reconnects, so the recovery does not pass
+      unnoticed. Enable only on the central half of a split keyboard.
+
+if ZMK_ADV_RECOVERY
+
+config ZMK_ADV_RECOVERY_STUDIO_RPC
+    bool "Expose the advertising recovery record via custom Studio RPC"
+    depends on ZMK_STUDIO
+    select NANOPB
+    imply NANOPB_NO_ERRMSG
+    imply NANOPB_WITHOUT_64BIT
+    imply NANOPB_NO_ENCODE_SIZE_CHECK
+    help
+      Read-only custom Studio RPC subsystem (moonfox__adv_recovery)
+      returning the recovery record. The handler is UNSECURED: anyone who
+      can physically connect (USB, or Bluetooth Studio) can read the six
+      counters without unlocking. No write or delete request exists.
+
+endif
