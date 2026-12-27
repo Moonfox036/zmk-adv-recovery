@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package zmk.adv_recovery;
+
+// 接続待ちの合図（アドバタイジング）自動復帰の記録。
+// central_adv_recovery.c の struct central_adv_recovery_state の写し。
+message Record {
+    // 合図を再開した累計回数
+    uint32 total_restarts = 1;
+    // 再開後にホストへ再接続できた累計回数
+    uint32 total_reconnects = 2;
+    // LED読み出しで報告済みの再開累計
+    uint32 reported_restarts = 3;
+    // 最後に再開したときのプロファイル番号（0始まり）
+    uint32 last_profile = 4;
+    // 最後の再開時、未接続だった秒数
+    uint32 last_unconnected_sec = 5;
+    // 最後の再開時、電源オンからの経過秒数
+    uint32 last_uptime_sec = 6;
+}
+
+message GetRecordRequest {
+}
+
+message GetRecordResponse {
+    Record record = 1;
+}
+
+message Request {
+    oneof request_type {
+        GetRecordRequest get_record = 1;
+    }
+}
+
+message ErrorResponse {
+    string message = 1;
+}
+
+message Response {
+    oneof response_type {
+        ErrorResponse error = 1;
+        GetRecordResponse get_record = 2;
+    }
+}
